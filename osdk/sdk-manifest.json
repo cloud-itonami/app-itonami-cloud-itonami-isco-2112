@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-211-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco2112",
+  "ontologySha256": "502d0ddfa977a8beebe387a43448432ff959e0d3edf7a387558d87be02da63dd",
+  "ontologyMetadataSha256": "a56283c583c788aeef65d587feb49d0c4bb019339d76fbe2c26ea79eb6e15b97",
+  "sdkTreeSha256": "3f98d4807f66410764ad66b5f9f53b77a828d89cd7be02c903f4925eebd80ddc",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "9f282661a2408e12af5a2073cee32be98e95268f7d693a223a89765845d33399"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "e9c182b80eb21611b8f8cd575d250092e5f25d791cca8096adfbf4f32d2e95bd"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "35b39b5d7a9fd3c9fb9952fdc17227b349e4611cef689e7d1b36c3f23cf32ce3"
+    },
+    {
+      "path": "sdk/ontology/actions/appendAuditEntry.ts",
+      "sha256": "d6879b819477b163aa8b7246055859288fafc85209e464d79c38ffca2d9a6aed"
+    },
+    {
+      "path": "sdk/ontology/actions/draftForecast.ts",
+      "sha256": "c15c5c4ec8ea2867bf0ae825202fc3400b9179924a06f6a5aeec50e54e1e7595"
+    },
+    {
+      "path": "sdk/ontology/actions/flagSevereWeather.ts",
+      "sha256": "3eb7ea34c14e444928a6aa66d5723177164aa0fd34a42a0c07bf2db9a5f878bb"
+    },
+    {
+      "path": "sdk/ontology/actions/proposeCalibration.ts",
+      "sha256": "62b702d00e45437cdacd284d34c9a36cfcb81e8ad6fbb776f62b7abcedb43f8d"
+    },
+    {
+      "path": "sdk/ontology/actions/requestModelRun.ts",
+      "sha256": "b13520f8189530576881f28891cfdb92a4b8721c534b018064a71b09bd113893"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "b9c53262b5c634224e4bc5efac71417b8247ac53378633b2c9a85ce9fe1ec795"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "05e5b8b17a27cf7245bf882de36a8083f9e1e1b2b46c49a282aabe4b8a70aa5e"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "36a07abc4acb7a102ce367fdcdbd21adc0976a6dadeab695f8bfec1ea34118ac"
+    },
+    {
+      "path": "sdk/ontology/objects/CalibrationProcedure.ts",
+      "sha256": "f69de92384dde2bc405ad20373f212177e98dae0cc7fd1d032b50496528e23f8"
+    },
+    {
+      "path": "sdk/ontology/objects/ForecastDraft.ts",
+      "sha256": "c019b1c5c14e7e0d04e58ae2ab41f476021b48f30353f88e6955655fd5e98085"
+    },
+    {
+      "path": "sdk/ontology/objects/ModelRunRequest.ts",
+      "sha256": "61c076bd673deb72cbdb163c80c669383d939d2327c9f9216ffa10cdaaf26a5b"
+    },
+    {
+      "path": "sdk/ontology/objects/SevereWeatherAlert.ts",
+      "sha256": "3b1134a3d8196df7f9be34c79d9f98f206aafc81432dde69c19aae497ca7ebbb"
+    },
+    {
+      "path": "sdk/ontology/objects/WeatherStation.ts",
+      "sha256": "538dbc4bb46784faefdf0763d351aaefe4606d7214fe1013dfd78bf622aaec43"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
