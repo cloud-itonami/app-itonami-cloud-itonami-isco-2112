@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { WeatherStation } from './WeatherStation.js';
+import type { Isco2112SchemeEntry } from './Isco2112SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,38 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace SevereWeatherAlert {
+export namespace Isco2112Receipt {
   export type PropertyKeys =
-    | 'affectedRegion'
-    | 'alertLevel'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hazardType'
-    | 'isEscalated'
-    | 'issuedAt'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly sourceStations: WeatherStation.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco2112SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AffectedRegion'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly affectedRegion: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'AlertLevel'
-     */
-    readonly alertLevel: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,12 +58,6 @@ export namespace SevereWeatherAlert {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -80,21 +70,39 @@ export namespace SevereWeatherAlert {
     /**
      *   property status: active
      *
-     *   display name: 'HazardType'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly hazardType: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsEscalated'
+     *   display name: 'ReceiptId'
      */
-    readonly isEscalated: $PropType['boolean'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'IssuedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly issuedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace SevereWeatherAlert {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<SevereWeatherAlert, SevereWeatherAlert.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco2112Receipt, Isco2112Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SevereWeatherAlert.Props = keyof SevereWeatherAlert.Props,
-  > = $Osdk.Instance<SevereWeatherAlert, OPTIONS, K>;
+    K extends keyof Isco2112Receipt.Props = keyof Isco2112Receipt.Props,
+  > = $Osdk.Instance<Isco2112Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SevereWeatherAlert.Props = keyof SevereWeatherAlert.Props,
+    K extends keyof Isco2112Receipt.Props = keyof Isco2112Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface SevereWeatherAlert extends $ObjectTypeDefinition {
+export interface Isco2112Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'SevereWeatherAlert';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco2112Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: SevereWeatherAlert.ObjectSet;
-    props: SevereWeatherAlert.Props;
-    linksType: SevereWeatherAlert.Links;
-    strictProps: SevereWeatherAlert.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'SevereWeatherAlert';
-    description: 'An escalated alert flagging hazardous meteorological patterns requiring urgent human review.';
-    displayName: 'Severe Weather Alert';
+    objectSet: Isco2112Receipt.ObjectSet;
+    props: Isco2112Receipt.Props;
+    linksType: Isco2112Receipt.Links;
+    strictProps: Isco2112Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco2112Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-2112.';
+    displayName: 'ISCO-2112 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,30 +160,24 @@ export interface SevereWeatherAlert extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourceStations: $ObjectMetadata.Link<WeatherStation, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco2112SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AffectedRegion'
+       *   display name: 'CanonicalTargetId'
        */
-      affectedRegion: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'AlertLevel'
-       */
-      alertLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,12 +193,6 @@ export interface SevereWeatherAlert extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -203,21 +205,39 @@ export interface SevereWeatherAlert extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HazardType'
+       *   display name: 'OntologyVerificationState'
        */
-      hazardType: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsEscalated'
+       *   display name: 'ReceiptId'
        */
-      isEscalated: $PropertyDef<'boolean', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IssuedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      issuedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface SevereWeatherAlert extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.SevereWeatherAlert';
+    rid: 'ri.Isco2112Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const SevereWeatherAlert = {
+export const Isco2112Receipt = {
   type: 'object',
-  apiName: 'SevereWeatherAlert',
+  apiName: 'Isco2112Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.SevereWeatherAlert',
+    rid: 'ri.Isco2112Receipt',
   },
-} satisfies SevereWeatherAlert & { internalDoNotUseMetadata: { rid: string } } as SevereWeatherAlert;
+} satisfies Isco2112Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco2112Receipt;

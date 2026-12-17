@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isco-2112" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-211-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.meteorologyisco2112" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isco2112" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsco2112" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Meteorological Research Operations" as const;
-export const ONTOLOGY_SUMMARY = "Governed ontology for ISCO-08 unit-group 2112 (Meteorologists) covering weather observation, forecast drafting, severe-weather escalation, model execution, and instrument calibration within an autonom" as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/meteorology-isco-2112-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISCO-2112 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISCO-2112: cloud-itonami-isco-2112" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.ShokugyoGyoseiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isco2112ToRepositoryAnchor",
+    "fromObject": "Isco2112SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isco2112ToCanonicalParent",
+    "fromObject": "Isco2112SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 7 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isco-2112-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "WeatherStation": "entityId",
-  "ForecastDraft": "entityId",
-  "SevereWeatherAlert": "entityId",
-  "ModelRunRequest": "entityId",
-  "CalibrationProcedure": "entityId",
-  "AuditLedgerEntry": "entityId"
+  "Isco2112SchemeEntry": "schemeEntryId",
+  "Isco2112ConceptNode": "conceptNodeId",
+  "Isco2112CrosswalkEdge": "crosswalkEdgeId",
+  "Isco2112Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "draft-forecast": {
-    "objectType": "ForecastDraft",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isco2112SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "flag-severe-weather": {
-    "objectType": "SevereWeatherAlert",
-    "primaryKey": "entityId"
+  "register-concept-node": {
+    "objectType": "Isco2112ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "request-model-run": {
-    "objectType": "ModelRunRequest",
-    "primaryKey": "entityId"
-  },
-  "propose-calibration": {
-    "objectType": "CalibrationProcedure",
-    "primaryKey": "entityId"
-  },
-  "append-audit-entry": {
-    "objectType": "AuditLedgerEntry",
-    "primaryKey": "entityId"
+  "record-crosswalk-edge": {
+    "objectType": "Isco2112CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
